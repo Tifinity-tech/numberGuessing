@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="input.css">
+</head>
+<body>
+    <h2>Guess the Secret Number (1-5)</h2>
+    <input type="number" class="inputElement">
+    <button onclick="checkNumber()" > submit</button> <br> <br>
+    <p class="result"></p>
+</body>
+<script>
+    // let inputElement = Number(document.querySelector('.inputElement').value);
+    let secretCode = Math.floor( Math.random()*5)+1;
+     console.log("Secret code (for testing):", secretCode);
+
+    // let inputElement  = Math.floor( Math.random()*5)+1;
+    
+    function checkNumber(){
+    let inputElement = Number(document.querySelector('.inputElement').value);
+    let result = document.querySelector('.result')
+    if (inputElement === secretCode ){
+        result.textContent = 'Access code'
+        console.log('Access code')
+    } else if (inputElement <  1 || inputElement > 5 || isNaN(inputElement)){
+         result.textContent = 'Enter valid number'
+         console.log('Enter valid number')
+    }else{
+        result.textContent = 'Try again'
+         console.log('Try again')
+    }
+       
+    }
+    console.log(secretCode)
+    // console.log(inputElement)
+
+    
+</script>
+</html>
